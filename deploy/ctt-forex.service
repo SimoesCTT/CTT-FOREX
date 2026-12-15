@@ -1,0 +1,23 @@
+[Unit]
+Description=CTT-FOREX Rust Trading Engine
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ctt-forex
+Group=ctt-forex
+WorkingDirectory=/opt/ctt-forex
+EnvironmentFile=/etc/ctt-forex/ctt-forex.env
+Environment=RUST_LOG=info
+ExecStart=/opt/ctt-forex/ctt-forex --service
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=0
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/ctt-forex/data
+
+[Install]
+WantedBy=multi-user.target
